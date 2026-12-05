@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
 import 'screens/pet_list_screen.dart';
+import 'services/pet_api_service.dart';
 
 void main() {
-  runApp(const PetShopApp());
+  runApp(PetShopApp(api: PetApiService()));
 }
 
 class PetShopApp extends StatelessWidget {
-  const PetShopApp({super.key});
+  final PetApiService api;
+
+  const PetShopApp({super.key, required this.api});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +21,7 @@ class PetShopApp extends StatelessWidget {
         colorSchemeSeed: Colors.teal,
         useMaterial3: true,
       ),
-      home: const PetListScreen(),
+      home: PetListScreen(api: api),
     );
   }
 }
